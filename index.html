@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Controle de Estoque - Construmac</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; margin:0; padding:0; background:#f5f7fa; }
+    .container { max-width:900px; margin:30px auto; background:#fff; padding:20px; border-radius:8px; box-shadow:0 4px 12px rgba(0,0,0,0.08); }
+    h1 { margin:0 0 12px 0; }
+    .row { display:flex; gap:8px; margin-bottom:8px; }
+    input, select, button, textarea { padding:8px; border:1px solid #ddd; border-radius:4px; }
+    button { cursor:pointer; background:#2563eb; color:#fff; border:none; }
+    table { width:100%; border-collapse:collapse; margin-top:12px; }
+    th, td { border:1px solid #eee; padding:8px; text-align:left; }
+    .nav { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+    .link { color:#2563eb; cursor:pointer; text-decoration:underline; }
+    .small { font-size:0.9em; color:#555; }
+    .hidden { display:none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="app">
+      <div id="auth-views">
+        <div id="login-view">
+          <h1>Entrar</h1>
+          <div class="row"><input id="login-email" placeholder="Email" type="email" /></div>
+          <div class="row"><input id="login-password" placeholder="Senha" type="password" /></div>
+          <div class="row"><button id="btn-login">Entrar</button></div>
+          <div class="row small">
+            <span class="link" id="to-register">Criar conta</span> · 
+            <span class="link" id="to-reset">Esqueci minha senha</span>
+          </div>
+          <div id="login-msg" class="small"></div>
+        </div>
+
+        <div id="register-view" class="hidden">
+          <h1>Criar conta</h1>
+          <div class="row"><input id="reg-email" placeholder="Email" type="email" /></div>
+          <div class="row"><input id="reg-password" placeholder="Senha (6+ caracteres)" type="password" /></div>
+          <div class="row"><button id="btn-register">Cadastrar</button></div>
+          <div class="row small"><span class="link" id="to-login-from-reg">Voltar para login</span></div>
+          <div id="reg-msg" class="small"></div>
+        </div>
+
+        <div id="reset-view" class="hidden">
+          <h1>Redefinir senha</h1>
+          <div class="row"><input id="reset-email" placeholder="Seu email" type="email" /></div>
+          <div class="row"><button id="btn-reset">Enviar link de redefinição</button></div>
+          <div class="row small"><span class="link" id="to-login-from-reset">Voltar para login</span></div>
+          <div id="reset-msg" class="small"></div>
+        </div>
+      </div>
+
+      <div id="app-view" class="hidden">
+        <div class="nav">
+          <div>
+            <strong>Controle de Estoque — Construmac</strong><br/>
+            <span id="user-email" class="small"></span>
+          </div>
+          <div>
+            <button id="btn-logout">Sair</button>
+          </div>
+        </div>
+
+        <h2>Produtos</h2>
+        <div class="row">
+          <input id="prod-name" placeholder="Nome do produto" />
+          <input id="prod-qty" placeholder="Quantidade" type="number" />
+          <input id="prod-location" placeholder="Localização" />
+          <input id="prod-price" placeholder="Preço (ex: 12.50)" />
+          <button id="btn-add-prod">Adicionar</button>
+        </div>
+
+        <div class="row">
+          <input id="filter-name" placeholder="Filtrar por nome" />
+          <input id="filter-location" placeholder="Filtrar por localização" />
+          <button id="btn-apply-filters">Aplicar Filtros</button>
+          <button id="btn-clear-filters">Limpar filtros</button>
+        </div>
+
+        <table id="products-table">
+          <thead><tr><th>Produto</th><th>Quantidade</th><th>Localização</th><th>Preço Venda</th><th>Ações</th></tr></thead>
+          <tbody id="products-tbody"></tbody>
+        </table>
+
+        <h2 style="margin-top:18px">Movimentações</h2>
+        <div class="row">
+          <select id="mov-type"><option value="entrada">Entrada</option><option value="saida">Saída</option></select>
+          <input id="mov-prod" placeholder="ID do produto (copie do campo ação)" />
+          <input id="mov-qty" placeholder="Quantidade" type="number" />
+          <button id="btn-add-mov">Registrar</button>
+        </div>
+
+        <h3 class="small">Observação: para um sistema completo é recomendado usar o painel 'Editar' para copiar o ID do produto.</h3>
+
+      </div>
+
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
